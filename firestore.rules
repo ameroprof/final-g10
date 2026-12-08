@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore { match /databases/{d}/documents {
+  function T() { return request.auth != null && request.auth.token.teacher == true; }
+  match /settings/{x}  { allow read: if true; allow write: if T(); }
+  match /results/{x}   { allow read, delete: if T(); allow write: if false; }
+  match /attempts/{x}  { allow read, delete: if T(); allow write: if false; }
+  match /students/{x}  { allow read, write: if T(); }
+  match /locks/{x}     { allow read, write: if false; }
+}}
